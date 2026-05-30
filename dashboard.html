@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+  <meta charset="UTF-8">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <title>Dashboard</title>
+
+</head>
+
+<body class="bg-gray-950 text-white min-h-screen">
+
+  <header class="bg-black p-5 flex justify-between items-center">
+
+    <h1 class="text-3xl font-bold text-red-500">
+      MovieFlix
+    </h1>
+
+    <button
+      onclick="logout()"
+      class="bg-red-500 hover:bg-red-600 transition px-4 py-2 rounded"
+    >
+      Sair
+    </button>
+
+  </header>
+
+  <main class="p-8">
+
+    <h2 class="text-2xl font-bold mb-6">
+      Cadastro de Filmes
+    </h2>
+
+    <div class="grid md:grid-cols-2 gap-4 mb-6">
+
+      <input id="titulo"
+        placeholder="Título"
+        class="p-3 rounded bg-gray-800">
+
+      <input id="diretor"
+        placeholder="Diretor"
+        class="p-3 rounded bg-gray-800">
+
+      <input id="ano"
+        placeholder="Ano"
+        class="p-3 rounded bg-gray-800">
+
+      <input id="nota"
+        placeholder="Nota"
+        class="p-3 rounded bg-gray-800">
+
+      <input id="imagem"
+        placeholder="URL da Imagem"
+        class="p-3 rounded bg-gray-800">
+
+      <select id="genero"
+        class="p-3 rounded bg-gray-800">
+
+        <option value="" disabled selected>
+          Selecione um gênero
+        </option>
+
+      </select>
+
+    </div>
+
+    <textarea
+      id="sinopse"
+      placeholder="Sinopse"
+      class="w-full p-3 rounded bg-gray-800 mb-6">
+    </textarea>
+
+    <button
+      id="saveBtn"
+      onclick="createMovie()"
+      class="bg-green-500 hover:bg-green-600 px-6 py-3 rounded mb-10"
+    >
+      Salvar Filme
+    </button>
+
+    <input
+    id="search"
+    placeholder="Pesquisar filme..."
+    class="w-full p-3 rounded bg-gray-800 mb-6"
+    />
+    
+    <h2 class="text-2xl font-bold mb-6">
+      Filmes Cadastrados
+    </h2>
+
+    <p id="empty" class="text-gray-400 hidden mb-4">
+      Nenhum filme encontrado
+    </p>
+
+    <div
+      id="movies"
+      class="grid md:grid-cols-3 gap-6">
+    </div>
+
+  </main>
+
+  <script src="app.js"></script>
+
+</body>
+</html>
